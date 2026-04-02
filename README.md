@@ -1,16 +1,21 @@
-# React + Vite
+# 📺 Mini YouTube Project
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Ứng dụng cho phép tìm kiếm và xem video YouTube trực tiếp trên giao diện web, được xây dựng bằng **React + Vite**.
 
-Currently, two official plugins are available:
+## 🔑 Hướng dẫn lấy YouTube API Key
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Dự án này sử dụng dịch vụ của Google. Để tính năng tìm kiếm hoạt động, bạn cần thực hiện các bước sau:
 
-## React Compiler
+1. **Truy cập:** [Google Cloud Console](https://console.cloud.google.com/).
+2. **Tạo Project:** Nhấn vào menu dự án ở góc trên bên trái và chọn **New Project**.
+3. **Kích hoạt API:** Vào mục **Library**, tìm kiếm **"YouTube Data API v3"** và nhấn **Enable**.
+4. **Tạo mã:** Vào mục **Credentials** -> **Create Credentials** -> **API Key**.
+5. **Sử dụng:** Copy mã API Key vừa tạo.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🚀 Cách cấu hình vào App
 
-## Expanding the ESLint configuration
+1. Truy cập link đã deploy.
+2. Tại màn hình **Đăng nhập**, dán mã API Key vào ô **"YOUTUBE API KEY (CẤU HÌNH HỆ THỐNG)"**.
+3. Nhấn **Đăng nhập** để bắt đầu sử dụng.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+> **💡 Lưu ý:** Key này sẽ được lưu an toàn trong trình duyệt (LocalStorage) của bạn, không lo bị lộ lên mã nguồn GitHub.

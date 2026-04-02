@@ -7,13 +7,21 @@ const VideoList = ({ videos, onVideoSelect, onPageChange, hasNextPage, hasPrevPa
         <div className="container mx-auto px-4">
             {/* Grid danh sách video */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                {videos.map((video) => (
-                    <VideoCard
-                        key={video.id.videoId || video.id}
-                        video={video}
-                        onVideoSelect={onVideoSelect}
-                    />
-                ))}
+                {videos.map((video, index) => {
+                    const uniqueKey =
+                        video.id?.videoId ||
+                        video.id?.playlistId ||
+                        video.etag ||
+                        index;
+
+                    return (
+                        <VideoCard
+                            key={uniqueKey}
+                            video={video}
+                            onVideoSelect={onVideoSelect}
+                        />
+                    );
+                })}
             </div>
 
             {/* Phân trang đơn giản */}

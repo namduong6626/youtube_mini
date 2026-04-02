@@ -1,7 +1,13 @@
 import React from 'react';
 
 const VideoCard = ({ video, onVideoSelect }) => {
+    if (!video || !video.snippet) return null;
+
     const { snippet } = video;
+    const thumbnail =
+        snippet.thumbnails?.medium?.url ||
+        snippet.thumbnails?.high?.url ||
+        snippet.thumbnails?.default?.url;
 
     return (
         <div
@@ -11,7 +17,7 @@ const VideoCard = ({ video, onVideoSelect }) => {
             {/* Thumbnail */}
             <div className="relative aspect-video">
                 <img
-                    src={snippet.thumbnails.medium.url}
+                    src={thumbnail}
                     alt={snippet.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                 />
